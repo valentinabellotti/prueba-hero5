@@ -1,0 +1,716 @@
+/* ═══════════════════════════════════════════
+   APEX SIM-RACING ACADEMY — HERO SECTION
+   style.css
+════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   1. TOKENS / CSS VARIABLES
+───────────────────────────────────────── */
+:root {
+  /* Colors */
+  --color-bg:       #5E5D5D;
+  --color-accent:   #DFFF00;
+  --color-white:    #FFFFFF;
+  --color-black:    #000000;
+  --color-overlay-dark: rgba(0, 0, 0, 0.58);
+  --color-overlay-tint: rgba(223, 255, 0, 0.18);
+
+  /* Typography */
+  --font-display: 'Archivo Black', sans-serif;
+  --font-body:    'Archivo', sans-serif;
+
+  /* Type scale */
+  --fs-eyebrow:  0.6875rem;   /* 11px */
+  --fs-title-lg: clamp(2.5rem, 4.5vw, 4.5rem);
+  --fs-subtitle: clamp(0.9375rem, 1.2vw, 1.125rem);
+  --fs-cta:      0.8125rem;   /* 13px */
+  --fs-geo:      0.625rem;    /* 10px */
+  --fs-logo:     1.125rem;
+  --fs-nav:      0.75rem;
+
+  /* Spacing */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  2.5rem;
+  --space-xl:  4rem;
+  --space-2xl: 6rem;
+
+  /* Layout */
+  --navbar-h:        72px;
+  --hero-h:          90vh;
+  --content-max-w:   680px;
+  --site-padding-x:  clamp(1.5rem, 5vw, 5rem);
+
+  /* Radius */
+  --radius-cta: 3px;
+
+  /* Transitions */
+  --ease-out-quad:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-base: 0.28s var(--ease-out-quad);
+  --transition-slow: 0.6s var(--ease-out-quad);
+
+  /* Animation delays */
+  --delay-eyebrow:  0.3s;
+  --delay-title-1:  0.55s;
+  --delay-title-2:  0.75s;
+  --delay-subtitle: 1s;
+  --delay-cta:      1.2s;
+}
+
+/* ─────────────────────────────────────────
+   2. RESET / BASE
+───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ─────────────────────────────────────────
+   3. NAVBAR
+───────────────────────────────────────── */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  height: var(--navbar-h);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 var(--site-padding-x);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Logo */
+.navbar__logo {
+  font-family: var(--font-display);
+  font-size: var(--fs-logo);
+  letter-spacing: 0.22em;
+  color: var(--color-white);
+  transition: color var(--transition-base);
+}
+
+.navbar__logo:hover,
+.navbar__logo:focus-visible {
+  color: var(--color-accent);
+  outline: none;
+}
+
+/* Nav list */
+.navbar__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.navbar__link {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-nav);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  position: relative;
+  padding-bottom: 2px;
+  transition: color var(--transition-base);
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width var(--transition-base);
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible {
+  color: var(--color-white);
+  outline: none;
+}
+
+.navbar__link:hover::after,
+.navbar__link:focus-visible::after {
+  width: 100%;
+}
+
+/* Hamburger (hidden on desktop) */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 200;
+}
+
+.navbar__hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--color-white);
+  border-radius: 1px;
+  transform-origin: center;
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base),
+    background var(--transition-base);
+}
+
+/* Hamburger open state */
+.navbar__hamburger[aria-expanded="true"] .navbar__hamburger-bar:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.navbar__hamburger[aria-expanded="true"] .navbar__hamburger-bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.navbar__hamburger[aria-expanded="true"] .navbar__hamburger-bar:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ─────────────────────────────────────────
+   4. HERO SECTION
+───────────────────────────────────────── */
+.hero {
+  position: relative;
+  width: 100%;
+  height: var(--hero-h);
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 85% 100%, 0% 100%);
+}
+
+/* ── Media layer ── */
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(100%) contrast(1.3);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__overlay--dark {
+  background: rgba(10, 15, 28, 0.6);
+  backdrop-filter: blur(4px); 
+  -webkit-backdrop-filter: blur(4px);
+}
+
+
+.hero__overlay--tint {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.2) 0%, rgba(223, 255, 0, 0.35) 100%);
+  mix-blend-mode: normal;
+}
+
+/* ── Decorative structural lines ── */
+.hero__rule {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__rule--top {
+  top: var(--navbar-h);
+  left: var(--site-padding-x);
+  right: var(--site-padding-x);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.hero__rule--left {
+  top: var(--navbar-h);
+  bottom: 0;
+  left: calc(var(--site-padding-x) + 1.25rem);
+  width: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.hero__number {
+  position: absolute;
+  top: 2rem;
+  right: -1rem;
+
+  z-index: 1;
+
+  font-family: var(--font-display);
+  font-size: clamp(10rem, 18vw, 18rem);
+  line-height: 1;
+
+  color: rgba(255, 255, 255, 0.05);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── Telemetry stats ── */
+.hero__stats {
+  position: absolute;
+  top: 7rem;
+  right: var(--site-padding-x);
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  user-select: none;
+}
+
+.hero__stats-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+
+  margin-bottom: 0.2rem;
+}
+
+.hero__stats-time {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.9);
+
+  margin-bottom: 1rem;
+}
+
+.hero__stats-sector {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+
+/* ── Content ── */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--site-padding-x);
+  padding-top: calc(var(--navbar-h) + var(--space-xl));
+  max-width: calc(var(--content-max-w) + var(--site-padding-x) * 2);
+}
+
+/* Eyebrow */
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: var(--space-md);
+
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp var(--transition-slow) forwards var(--delay-eyebrow);
+}
+
+.hero__eyebrow-dot {
+  display: inline-block;
+  width: 180px;
+  height: 14px;
+  border-radius: 0%;
+  background: repeating-linear-gradient(135deg, #DFFF00 0%, #DFFF00 6px, transparent 6px, transparent 12px);
+  flex-shrink: 0;
+}
+
+/* Title */
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: var(--fs-title-lg);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+}
+
+.hero__title span {
+  display: block;
+  width: 100%;
+  white-space: nowrap; /* Esto es lo que evita mágicamente que "VUELTA" se baje */
+}
+
+.hero__title-line--1 {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp var(--transition-slow) forwards var(--delay-title-1);
+}
+
+.hero__title-line--2 {
+  color: var(--color-accent);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp var(--transition-slow) forwards var(--delay-title-2);
+}
+
+/* Subtitle */
+.hero__subtitle {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-subtitle);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 520px;
+  margin-bottom: var(--space-xl);
+
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp var(--transition-slow) forwards var(--delay-subtitle);
+}
+
+/* CTA */
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--color-accent);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-cta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-cta);
+  border: 1px solid transparent;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-base);
+
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeUp var(--transition-slow) forwards var(--delay-cta);
+}
+
+.hero__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+  z-index: 0;
+  opacity: 0.12;
+}
+
+.hero__cta:hover::before,
+.hero__cta:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.hero__cta:hover,
+.hero__cta:focus-visible {
+  background: var(--color-accent);
+  outline: none;
+  transform: translateY(-2px) translateY(0px); /* reset anim, then lift */
+}
+
+/* Override animation end-state on hover lift */
+.hero__cta:hover {
+  box-shadow: 0 8px 28px rgba(223, 255, 0, 0.28);
+}
+
+.hero__cta:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.hero__cta span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Geo coordinates ── */
+.hero__geo {
+  position: absolute;
+  right: var(--site-padding-x);
+  bottom: calc(var(--space-xl) + 8rem);
+  z-index: 2;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-geo);
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.38);
+  text-transform: uppercase;
+  user-select: none;
+
+  /* Vertical text on desktop */
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+
+/* ── Scroll hint ── */
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.35), transparent);
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────
+   5. NEXT SECTION PEEK
+───────────────────────────────────────── */
+.section-peek {
+  height: 10vh;
+  min-height: 60px;
+  background: var(--color-black);
+}
+
+/* ─────────────────────────────────────────
+   6. KEYFRAME ANIMATIONS
+───────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.35; transform: scaleY(1); }
+  50%       { opacity: 0.7;  transform: scaleY(1.15); }
+}
+
+/* ─────────────────────────────────────────
+   7. REDUCED MOTION
+───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hero__eyebrow,
+  .hero__title-line--1,
+  .hero__title-line--2,
+  .hero__subtitle,
+  .hero__cta {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .hero__scroll-line {
+    animation: none;
+  }
+}
+
+/* ─────────────────────────────────────────
+   8. RESPONSIVE — TABLET (≤ 1024px)
+───────────────────────────────────────── */
+@media (max-width: 1024px) {
+  :root {
+    --navbar-h: 64px;
+  }
+
+  /* Hide full nav, show hamburger */
+  .navbar__nav {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: var(--space-2xl) var(--site-padding-x);
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow);
+    z-index: 150;
+    visibility: hidden;
+  }
+
+  .navbar__nav.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .navbar__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+  }
+
+  .navbar__link {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.12em;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+    position: relative;
+    z-index: 200;
+  }
+
+  /* Hero adjustments */
+  .hero__geo {
+    writing-mode: horizontal-tb;
+    transform: none;
+    bottom: var(--space-xl);
+  }
+}
+
+/* ─────────────────────────────────────────
+   9. RESPONSIVE — MOBILE (≤ 640px)
+───────────────────────────────────────── */
+@media (max-width: 640px) {
+  :root {
+    --navbar-h:       56px;
+    --site-padding-x: 1.25rem;
+    --space-xl:       2.5rem;
+    --space-2xl:      4rem;
+  }
+
+  .hero {
+    align-items: flex-end;
+    padding-bottom: var(--space-xl);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 93%, 94% 100%, 0% 100%) !important;
+  }
+
+  .hero__content {
+    padding-top: calc(var(--navbar-h) + 3rem);
+    width: 100%;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 9vw, 2.5rem) !important; /* Recuperamos un tamaño potente e impactante */
+    line-height: 1.15 !important;                       /* Mantiene los renglones pegados y agresivos */
+    letter-spacing: -0.02em !important;
+    margin-bottom: var(--space-md) !important;
+    
+    display: flex !important;
+    flex-direction: column !important; /* Obliga a los elementos internos a apilarse verticalmente */
+    align-items: flex-start !important;
+    }
+
+
+  .hero__title-line {
+   .hero__title-line {
+    display: block !important;       /* Transforma el span en un bloque completo */
+    width: 100% !important;
+    white-space: normal !important;  /* Permite que el texto fluya en su propio contenedor */
+    transform: none !important;      /* Quita cualquier efecto previo que las mantenga alineadas en eje X */
+  }
+
+  .hero__subtitle {
+    font-size: 0.9375rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero__br {
+    display: none;
+  }
+
+  .hero__cta {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.75rem;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__geo {
+    writing-mode: vertical-rl; /* Mantiene la estética vertical pro que tenías en web */
+    transform: rotate(180deg); /* Lo gira para que se lea impecable de abajo hacia arriba */
+    bottom: auto;
+    top: 38%;                  /* Lo sube para sacarlo de la zona del botón y del corte */
+    right: 0.5rem;             /* Lo pega sutilmente al borde derecho */
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+    opacity: 0.4;
+  }
+
+  .hero__stats {
+    top: 5rem !important;
+    right: var(--site-padding-x) !important;
+    scale: 0.8;                /* Lo escala parejo en un 20% menos */
+    transform-origin: top right;
+  }
+
+  .hero__rule--left {
+    display: none;
+  }
+
+  .hero__scroll-hint {
+    display: none;
+  }
+}

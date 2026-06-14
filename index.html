@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX Sim-Racing Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════ -->
+  <header class="navbar" role="banner">
+    <div class="navbar__inner">
+
+      <a href="#" class="navbar__logo" aria-label="APEX — Ir al inicio">APEX</a>
+
+      <nav class="navbar__nav" id="primary-nav" aria-label="Navegación principal">
+        <ul class="navbar__list" role="list">
+          <li><a href="#" class="navbar__link">Qué es Apex</a></li>
+          <li><a href="#" class="navbar__link">Cómo entrenamos</a></li>
+          <li><a href="#" class="navbar__link">Cursos</a></li>
+          <li><a href="#" class="navbar__link">Videos</a></li>
+          <li><a href="#" class="navbar__link">Circuitos y categorías</a></li>
+          <li><a href="#" class="navbar__link">Testimonios</a></li>
+          <li><a href="#" class="navbar__link">Estadísticas</a></li>
+          <li><a href="#" class="navbar__link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button
+        class="navbar__hamburger"
+        id="hamburger-btn"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="navbar__hamburger-bar"></span>
+        <span class="navbar__hamburger-bar"></span>
+        <span class="navbar__hamburger-bar"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero — APEX Sim-Racing Academy">
+
+    <!-- Background video -->
+    <div class="hero__media" aria-hidden="true">
+      <video
+        class="hero__video"
+        src="assets/video/PRUEBA HERO.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+      <!-- Dark base overlay -->
+      <div class="hero__overlay hero__overlay--dark"></div>
+      <!-- Acid-green tint overlay -->
+      <div class="hero__overlay hero__overlay--tint"></div>
+    </div>
+
+    <!-- Editorial decorative lines -->
+    <div class="hero__rule hero__rule--top" aria-hidden="true"></div>
+    <div class="hero__rule hero__rule--left" aria-hidden="true"></div>
+
+    
+
+    <!-- Content -->
+    <div class="hero__content">
+
+      <!-- Eyebrow label -->
+      <p class="hero__eyebrow" aria-hidden="true">
+        <span class="hero__eyebrow-dot"></span>
+       
+      </p>
+
+      <h1 class="hero__title">
+        <span class="hero__title-line hero__title-line--1">LA PRÓXIMA VUELTA</span>
+        <span class="hero__title-line hero__title-line--2">EMPIEZA AHORA</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        La próxima generación de pilotos se forma a través de<br class="hero__br" />
+        simulación, telemetría y análisis de rendimiento.
+      </p>
+
+      <a href="#cursos" class="hero__cta" role="button">
+        COMENZAR ENTRENAMIENTO
+      </a>
+
+    </div>
+
+    <!-- Bottom-right geo label -->
+    <p class="hero__geo" aria-label="Coordenadas: 34 grados sur, 58 grados oeste">
+      34°41'&thinsp;S &nbsp;/&nbsp; 58°27'&thinsp;W
+    </p>
+
+    <!-- Bottom scroll hint -->
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <span class="hero__scroll-line"></span>
+    </div>
+
+    <div class="hero__stats" aria-hidden="true">
+  <span class="hero__stats-label">LAP TIME</span>
+  <span class="hero__stats-time">01:32.871</span>
+
+  <span class="hero__stats-label">SECTOR 1</span>
+  <span class="hero__stats-sector">+0.218</span>
+</div>
+
+
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       NEXT SECTION PEEK (placeholder)
+  ════════════════════════════════════════ -->
+  <section class="section-peek" aria-label="Sección siguiente">
+    <!-- Your next section goes here -->
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
